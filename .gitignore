@@ -1,0 +1,13 @@
+```
+# Compressed files
+*.tar.gz
+*.tar.gz.b64
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+*.env.*
+```
