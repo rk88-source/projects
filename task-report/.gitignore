@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+vibe-me.json
+task-fields.json
+*.tgz
+deploy-body.json
+scripts/deploy-body.json
+deploy-body.json
+deploy-result.json
+exec-body.json

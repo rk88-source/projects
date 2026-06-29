@@ -1,0 +1,1025 @@
+<?xml version='1.0' encoding='utf-8'?>
+<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Регламент предоставления ИТ-сервисов" id="model-itil-reglament" version="5.0.0">
+  <folder name="Strategy" type="strategy" />
+  <folder name="Business" type="business">
+    <element xsi:type="archimate:BusinessActor" id="ba-company" name="АО &quot;ИнтертехЭлектро&quot;">
+      <documentation>Общество, на работников и подразделения которого распространяется регламент. Источник: раздел 2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" id="ba-uct" name="Управление цифровой трансформации">
+      <documentation>УЦТ предоставляет ИТ-сервисы, принимает обращения и отвечает за организацию поддержки. Источник: разделы 1, 5, 11.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" id="ba-it-dept" name="ИТ-подразделение УЦТ">
+      <documentation>Подразделение в составе УЦТ, поддерживающее ИТ-сервисы. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" id="ba-dev-dept" name="Департамент разработки и сопровождения ИС УЦТ">
+      <documentation>Подразделение УЦТ для обращений, связанных с работой информационных систем. Источник: раздел 5.7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" id="ba-user-depts" name="Подразделения Общества">
+      <documentation>Подразделения, работники которых используют ИТ-сервисы и направляют обращения. Источник: раздел 2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" id="ba-general-director" name="Генеральный директор">
+      <documentation>Участвует в согласовании проектных инициатив при рисках срыва сроков утвержденных проектов. Источник: раздел 8.8.6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-worker" name="Работник Общества">
+      <documentation>Работник, для которого предоставляются ИТ-сервисы. Источник: разделы 2, 5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-user" name="Пользователь">
+      <documentation>Работник Общества, которому предоставлен доступ к информационным ресурсам. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-applicant" name="Заявитель">
+      <documentation>Работник Общества, направивший обращение в УЦТ. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-service-owner" name="Владелец сервиса">
+      <documentation>Владелец бизнес-процесса и функциональный заказчик ИТ-сервиса; определяет параметры сервиса и приоритеты ЗИ. Источник: разделы 1.9, 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-uct-director" name="Директор УЦТ">
+      <documentation>Осуществляет общее руководство, утверждает паспорта/SLA и решения по крупным проектным инициативам. Источник: разделы 1.9, 6, 8.8.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-responsible" name="Ответственный">
+      <documentation>Работник УЦТ, отвечающий за бесперебойную работу конкретного ИТ-сервиса / ИС и анализ отклонений. Источник: разделы 1.9, 4, 6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-tech-specialist" name="Технический специалист УЦТ">
+      <documentation>Работник УЦТ, выполняющий поддержку ИТ-сервисов и рассмотрение обращений. Источник: разделы 1.9, 4, 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-executor" name="Исполнитель">
+      <documentation>Работник УЦТ, назначенный для решения инцидента, реализации ЗО или ЗИ. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-key-user" name="Ключевой пользователь">
+      <documentation>Работник с делегированными полномочиями владельца сервиса по инициации ЗИ. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-approver" name="Согласующее лицо">
+      <documentation>Лицо, подтверждающее необходимость и параметры выполнения ЗО или ЗИ. Источник: разделы 7-9.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-manager" name="Руководитель группы / начальник отдела">
+      <documentation>Получает эскалацию назначения Исполнителя по ЗИ. Источник: раздел 8.2.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-admin" name="Администратор">
+      <documentation>Роль из типовой структуры SLA; зона ответственности уточняется в конкретном SLA. Источник: приложение А.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-ib-admin" name="Администратор ИБ">
+      <documentation>Роль из типовой структуры SLA; зона ответственности уточняется в конкретном SLA. Источник: приложение А.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-new-service" name="Ввод нового ИТ-сервиса">
+      <documentation>Инициирует разработку Паспорта сервиса. Источник: раздел 6.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-appeal-submitted" name="Обращение поступило">
+      <documentation>Заявитель направляет обращение в УЦТ. Источник: разделы 1.4, 7.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-change-classified" name="Обращение классифицировано как ЗИ">
+      <documentation>Запускает процесс обработки запроса на изменение. Источник: разделы 7.14-7.16, 8.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-sr-classified" name="Обращение классифицировано как ЗО">
+      <documentation>Запускает процесс обработки запроса на обслуживание. Источник: разделы 7.14-7.16, 9.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-incident-classified" name="Обращение классифицировано как инцидент">
+      <documentation>Запускает процесс обработки инцидента. Источник: разделы 7.14-7.16, 10.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-monitoring-detects-incident" name="Мониторинг выявил инцидент">
+      <documentation>Инцидент может быть зарегистрирован работником УЦТ без обращения Заявителя на основании мониторинга. Источник: раздел 10.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-work-completed" name="Работы выполнены">
+      <documentation>Инициирует проверку результата Заявителем. Источник: разделы 7.17, 8.7, 9.5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-no-user-reaction" name="Нет реакции Заявителя">
+      <documentation>При отсутствии реакции Заявителя в установленный срок задача закрывается. Источник: раздел 8.7.4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" id="be-sla-time-exceeded" name="Превышены временные параметры SLA">
+      <documentation>Ответственный анализирует причины отклонений и устанавливает новый срок. Источник: раздел 6.11.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-provide-it-services" name="Предоставление ИТ-сервисов">
+      <documentation>Общий порядок ввода и предоставления ИТ-сервисов, разработки паспорта и SLA, хранения документов и контроля параметров. Источник: раздел 6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-create-service-passport" name="Разработка и утверждение Паспорта сервиса">
+      <documentation>Ответственный разрабатывает Паспорт сервиса, Владелец сервиса и Директор УЦТ утверждают его. Источник: разделы 6.1-6.5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-create-sla" name="Разработка и утверждение SLA">
+      <documentation>Для информационных систем может быть разработано SLA на основании типовой формы; утверждается Владельцем сервиса и Директором УЦТ. Источник: разделы 6.6-6.10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-store-sla-passport" name="Хранение Паспортов и SLA">
+      <documentation>Паспорта и SLA хранятся в 1С:ДО в папке IT\Паспорта и SLA сервисов. Источник: раздел 6.14.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-control-overdue" name="Контроль превышения временных параметров">
+      <documentation>При превышении временных параметров Ответственный анализирует причины и устанавливает новый срок; заявитель уведомляется. Источник: раздел 6.11.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-handle-appeal" name="Работа с обращениями пользователей">
+      <documentation>Централизованная регистрация, классификация, согласование, направление в работу и проверка результата обращений пользователей. Источник: раздел 7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-register-appeal" name="Регистрация обращения">
+      <documentation>Все обращения работников Общества должны быть зарегистрированы: связанные с ИС в Битрикс24, инфраструктурные в 1С:Управление ИТ. Источник: разделы 7.1, 7.5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-classify-appeal" name="Классификация обращения">
+      <documentation>Ответственный присваивает обращению класс: ЗИ, ЗО или Инцидент, приоритет и необходимость согласования. Источник: разделы 7.6-7.11.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-confirm-appeal" name="Предварительное подтверждение обращения">
+      <documentation>Необходимость подтверждения и перечень согласующих определяются SLA или иными нормативными документами. Неподтвержденные обращения закрываются. Источник: разделы 7.12-7.13.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-send-to-tech" name="Направление техническим специалистам">
+      <documentation>Подтвержденные или не требующие подтверждения обращения направляются группе технических специалистов. Источник: раздел 7.12.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-complete-work" name="Выполнение работ по обращению">
+      <documentation>Классифицированное обращение выполняется по процессу ЗИ, ЗО или инцидента. Источник: разделы 7.14-7.16.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-user-check" name="Проверка результата Заявителем">
+      <documentation>После завершения работ результат передается Заявителю на проверку; заявитель принимает или отклоняет выполнение. Источник: раздел 7.17.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-process-change" name="Обработка запросов на изменение">
+      <documentation>Обработка обращений, приводящих к изменению функциональности ИТ-сервисов. Управление жизненным циклом выполняется в Битрикс24. Источник: раздел 8.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-register" name="Регистрация ЗИ в Битрикс24">
+      <documentation>Все запросы на изменение регистрируются посредством задач в Битрикс24. Источник: раздел 8.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-review" name="Рассмотрение и диагностика ЗИ">
+      <documentation>Технический специалист уточняет требования и принимает решение: назначить исполнителя, эскалировать, передать, переклассифицировать, связать или закрыть ЗИ. Источник: раздел 8.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-approve" name="Согласование ЗИ">
+      <documentation>Лицо, подтверждающее ЗИ, согласует необходимость реализации изменения и его параметры. Источник: раздел 8.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-analyze" name="Анализ ЗИ">
+      <documentation>Формируется постановка задачи и оценивается трудоемкость реализации. Источник: раздел 8.4.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-plan" name="Планирование ЗИ">
+      <documentation>Задача переводится в очередь и план, назначается исполнитель и определяется срок реализации. Источник: разделы 8.4.3-8.4.4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-implement" name="Реализация ЗИ">
+      <documentation>Исполнитель выполняет задачу, отражает факт завершения работ и фактические трудозатраты. Источник: разделы 8.4.5, 8.6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-test" name="Тестирование и контроль ЗИ">
+      <documentation>После реализации задача переводится на тестирование; результат может вернуться в работу или быть передан Заявителю. Источник: разделы 8.4.6, 8.7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-change-close" name="Закрытие ЗИ">
+      <documentation>ЗИ закрывается после подтверждения Заявителем либо при отсутствии реакции в установленный срок. Источник: раздел 8.7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-process-service-request" name="Обработка запросов на обслуживание">
+      <documentation>Обработка стандартных процедур обслуживания пользователей без остановки сервиса и изменения функционала. Источник: раздел 9.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-sr-register" name="Регистрация ЗО">
+      <documentation>ЗО регистрируются в 1С:Управление ИТ или Битрикс24; запросы на права направляются через Помощники 1С:ДО. Источник: раздел 9.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-sr-confirm" name="Предварительное подтверждение ЗО">
+      <documentation>ЗО согласуется лицами, подтверждающими выполнение запроса; отклоненный ЗО закрывается. Источник: раздел 9.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-sr-diagnose" name="Рассмотрение и диагностика ЗО">
+      <documentation>Технический специалист изучает параметры заявки и назначает исполнителя, передает, переквалифицирует, связывает или закрывает заявку. Источник: раздел 9.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-sr-implement" name="Исполнение ЗО">
+      <documentation>Назначенный Исполнитель выполняет заявку и переводит ее в состояние Выполнено. Источник: раздел 9.4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-sr-check-close" name="Проверка и закрытие ЗО">
+      <documentation>Заявитель проверяет результат; при замечаниях Исполнитель возвращает заявку в работу. Источник: раздел 9.5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-process-incident" name="Обработка инцидентов">
+      <documentation>Обработка неожиданных проблем с ИТ-сервисом или ухудшения качества ниже параметров SLA/Паспорта. Источник: раздел 10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-incident-register" name="Регистрация инцидента">
+      <documentation>Инцидент регистрируется в Битрикс24 или 1С:Управление ИТ после классификации обращения либо по результатам мониторинга. Источник: раздел 10.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-incident-diagnose" name="Рассмотрение и диагностика инцидента">
+      <documentation>На инцидент назначается Исполнитель, срок решения и список автоматически оповещаемых лиц. Источник: раздел 10.2.1.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-incident-resolve" name="Устранение инцидента">
+      <documentation>Исполнитель использует базу знаний 1С:Управление ИТ при наличии плана устранения и направляет информацию Заявителю при решении инцидента. Источник: раздел 10.2.1.5-10.2.1.6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-problem-register" name="Регистрация проблемы">
+      <documentation>Если причина инцидента не устранена, фиксируется Проблема в виде задачи; дальнейший порядок соответствует процессу управления ЗИ. Источник: раздел 10.2.1.7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-incident-close" name="Закрытие инцидента">
+      <documentation>Инцидент закрывается после устранения или с указанием причины, если работы не входят в ответственность УЦТ. Источник: раздел 10.2.1.4-10.2.1.5.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" id="bp-document-management" name="Управление регламентом">
+      <documentation>Управление настоящим регламентом осуществляется в соответствии с СТО СМК 01. Источник: раздел 12.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" id="bf-service-management" name="Управление ИТ-сервисами">
+      <documentation>Устойчивая функция УЦТ по эксплуатации, развитию и контролю параметров ИТ-сервисов. Источник: разделы 2, 5, 6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" id="bf-user-support" name="Поддержка пользователей ИТ-сервисов">
+      <documentation>Функция поддержки обращений, запросов и инцидентов пользователей. Источник: разделы 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" id="bf-access-management" name="Управление доступом">
+      <documentation>Функция предоставления и изменения прав доступа к ИТ-сервисам. Источник: разделы 1.2, 9.1, приложение А.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-regulation" name="Регламент предоставления ИТ-сервисов">
+      <documentation>Нормативный документ, задающий порядок предоставления ИТ-сервисов. Источник: весь документ.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-sla" name="SLA">
+      <documentation>Соглашение об уровне оказания услуг; определяет параметры сервиса, сроки и порядок взаимодействия. Источник: разделы 1.3, 5, приложение А.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-passport" name="Паспорт сервиса">
+      <documentation>Документ с описанием ИТ-сервиса, характеристик, доступности, метрик и ответственных. Источник: разделы 5-6, приложение Б.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-appeal" name="Обращение">
+      <documentation>Запрос пользователя ИТ-сервиса. Источник: разделы 1.2, 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-change-request" name="Запрос на изменение">
+      <documentation>Обращение, связанное с обновлением или доработкой функционала ИТ-сервиса. Источник: разделы 1.2, 8.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-service-request" name="Запрос на обслуживание">
+      <documentation>Обращение по стандартным процедурам обслуживания без изменения сервиса. Источник: разделы 1.2, 9.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-incident" name="Инцидент">
+      <documentation>Сбой или ухудшение работы ИТ-сервиса, нарушающее условия SLA/Паспорта. Источник: разделы 1.2, 10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-problem" name="Проблема">
+      <documentation>Причина одного или нескольких инцидентов, устранение которой предотвращает повторение сбоев. Источник: разделы 4, 10.2.1.7.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-task" name="Задача">
+      <documentation>Рабочая единица в Битрикс24 или 1С:Управление ИТ для управления обращением. Источник: разделы 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-access-request" name="Запрос на предоставление / изменение прав">
+      <documentation>Тип ЗО, направляемый в УЦТ посредством сервиса Помощники 1С:ДО. Источник: раздел 9.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-comment" name="Комментарий">
+      <documentation>Используется для согласований, уточнений и возврата на доработку в задаче или email. Источник: разделы 1.10, 9.2, 10.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-notification" name="Оповещение Заявителю">
+      <documentation>Уведомление через Битрикс24 или email о новом сроке, готовности или результате. Источник: разделы 6.11, 8.6, 9.4, 10.2.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-knowledge-plan" name="План устранения инцидента">
+      <documentation>План работ из базы знаний 1С:Управление ИТ для устранения инцидента. Источник: раздел 10.2.1.6.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-service-parameters" name="Параметры ИТ-сервиса">
+      <documentation>Функциональность, доступность, надежность, производительность, безопасность, время обслуживания, конфиденциальность и масштаб. Источник: раздел 4.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" id="bo-contact-list" name="Список контактов по ИТ-сервисам">
+      <documentation>Контакты для обращений по инфраструктурным сервисам и системам. Источник: приложение В.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-appeal-registrar" name="??????????? ????????? [??????? ?????????]">
+      <documentation>????????? ??????? ??????????? ?????????, ?? ? ??????????, ?? ?? ???????? ????????? ????, ????????????? ?????? ?? ???? ???????????. ????????: ??????? 7, 9, 10.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" id="br-document-custodian" name="????????????? ?? ???????? ????????? ? SLA [??????? ?????????]">
+      <documentation>????????? ????????? ????? ???????? ????????? ? SLA ? 1?:??, ?? ?? ?????????? ????, ????????????? ?? ?????????? ? ??????????? ?????????? ? ???? ?????. ????????: ?????? 6.14.</documentation>
+    </element>
+  </folder>
+  <folder name="Application" type="application">
+    <element xsi:type="archimate:ApplicationComponent" id="ac-bitrix24" name="Битрикс24">
+      <documentation>Система для управления бизнесом и взаимодействия; используется для обращений по информационным системам и управления ЗИ. Источник: разделы 4, 5.7, 8.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" id="ac-1c-it" name="1С:Управление ИТ">
+      <documentation>Внутренняя система УЦТ для управления обращениями по инфраструктурным сервисам и база знаний для инцидентов. Источник: разделы 4, 5.7, 9-10.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" id="ac-1c-do" name="1С:Документооборот">
+      <documentation>Используется для хранения Паспортов/SLA и сервиса Помощники 1С:ДО для запросов прав. Источник: разделы 6.14, 9.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" id="ac-email" name="Корпоративная электронная почта">
+      <documentation>Канал приема обращений, согласований, комментариев и уведомлений. Источник: разделы 1.8, 4, 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" id="ac-phone" name="Выделенный телефон поддержки">
+      <documentation>Внутренний номер для приема обращений и консультаций; перечень приведен в приложении В. Источник: разделы 1.8, 4.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" id="ac-monitoring" name="Мониторинг состояния ИТ-сервисов">
+      <documentation>Средства мониторинга и контроля состояния объектов ИТ-сервисов; конкретная система не названа, элемент требует уточнения. Источник: раздел 10.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-task-management" name="Управление задачами">
+      <documentation>Сервис Битрикс24 для регистрации задач и ведения жизненного цикла обращений по ИС и ЗИ. Источник: разделы 5.7, 8.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-ticket-management" name="Управление заявками">
+      <documentation>Сервис 1С:Управление ИТ для заявок по инфраструктурным сервисам. Источник: разделы 5.7, 9-10.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-doc-storage" name="Хранение документов ИТ-сервисов">
+      <documentation>Хранение паспортов и SLA в 1С:ДО. Источник: раздел 6.14.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-access-helper" name="Помощники 1С:ДО">
+      <documentation>Сервис направления запросов на предоставление или изменение прав. Источник: раздел 9.1.3.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-email-notification" name="Email-уведомления и переписка">
+      <documentation>Сервис уведомлений и взаимодействия по обращениям. Источник: разделы 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" id="as-knowledge-base" name="База знаний 1С:Управление ИТ">
+      <documentation>Сервис поиска плана устранения инцидента. Источник: раздел 10.2.1.6.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" id="do-bitrix-task" name="Задача Битрикс24">
+      <documentation>Цифровая запись обращения, ЗИ, инцидента или работы по ИС в Битрикс24. Источник: разделы 7-10.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" id="do-1c-it-ticket" name="Заявка 1С:Управление ИТ">
+      <documentation>Цифровая заявка по инфраструктурным сервисам. Источник: разделы 7, 9-10.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" id="do-1c-do-folder" name="Папка IT\Паспорта и SLA сервисов">
+      <documentation>Место хранения Паспортов и SLA в 1С:ДО. Источник: раздел 6.14.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" id="do-knowledge-record" name="Запись базы знаний">
+      <documentation>Цифровая запись с планом устранения инцидента. Источник: раздел 10.2.1.6.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" id="do-email-message" name="Email-сообщение">
+      <documentation>Сообщение с обращением, комментарием, согласованием или уведомлением. Источник: разделы 1.8, 7-10.</documentation>
+    </element>
+  </folder>
+  <folder name="Technology &amp; Physical" type="technology" />
+  <folder name="Motivation" type="motivation" />
+  <folder name="Implementation &amp; Migration" type="implementation_migration">
+    <element xsi:type="archimate:Deliverable" id="del-it-service" name="Предоставляемый ИТ-сервис">
+      <documentation>Значимый результат процесса предоставления ИТ-сервисов. Источник: разделы 5-6.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" id="del-completed-appeal" name="Закрытое обращение">
+      <documentation>Результат обработки обращения пользователя. Источник: раздел 7.17.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" id="del-implemented-change" name="Реализованное изменение">
+      <documentation>Результат подтвержденного и выполненного ЗИ. Источник: раздел 8.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" id="del-completed-sr" name="Выполненный запрос на обслуживание">
+      <documentation>Результат выполнения ЗО. Источник: раздел 9.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" id="del-restored-service" name="Восстановленный ИТ-сервис">
+      <documentation>Результат устранения инцидента. Источник: раздел 10.</documentation>
+    </element>
+  </folder>
+  <folder name="Other" type="other" />
+  <folder name="Relations" type="relations">
+    <element xsi:type="archimate:CompositionRelationship" id="rel-company-uct" source="ba-company" target="ba-uct" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-company-user-depts" source="ba-company" target="ba-user-depts" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-uct-it" source="ba-uct" target="ba-it-dept" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-uct-dev" source="ba-uct" target="ba-dev-dept" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-user-depts-worker" source="ba-user-depts" target="br-worker" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-worker-user" source="br-worker" target="br-user" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-user-applicant" source="br-user" target="br-applicant" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-uct-director" source="ba-uct" target="br-uct-director" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-uct-responsible" source="ba-uct" target="br-responsible" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-uct-tech" source="ba-uct" target="br-tech-specialist" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-uct-executor" source="ba-uct" target="br-executor" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-owner-provide" source="br-service-owner" target="bp-provide-it-services" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-director-provide" source="br-uct-director" target="bp-provide-it-services" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-passport" source="br-responsible" target="bp-create-service-passport" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-sla" source="br-responsible" target="bp-create-sla" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-overdue" source="br-responsible" target="bp-control-overdue" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-register" source="br-applicant" target="bp-register-appeal" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-classify" source="br-responsible" target="bp-classify-appeal" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-approver-confirm" source="br-approver" target="bp-confirm-appeal" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-handle" source="br-tech-specialist" target="bp-send-to-tech" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-check" source="br-applicant" target="bp-user-check" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-change-review" source="br-tech-specialist" target="bp-change-review" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-approver-change" source="br-approver" target="bp-change-approve" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-owner-change" source="br-service-owner" target="bp-change-analyze" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-change-plan" source="br-responsible" target="bp-change-plan" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-executor-change" source="br-executor" target="bp-change-implement" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-executor-test" source="br-executor" target="bp-change-test" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-close-change" source="br-applicant" target="bp-change-close" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-sr" source="br-tech-specialist" target="bp-sr-diagnose" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-executor-sr" source="br-executor" target="bp-sr-implement" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-sr" source="br-applicant" target="bp-sr-check-close" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-executor-incident" source="br-executor" target="bp-incident-resolve" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-incident" source="br-tech-specialist" target="bp-incident-diagnose" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-problem" source="br-responsible" target="bp-problem-register" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-provide-passport" source="bp-provide-it-services" target="bp-create-service-passport" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-provide-sla" source="bp-provide-it-services" target="bp-create-sla" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-provide-store" source="bp-provide-it-services" target="bp-store-sla-passport" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-provide-overdue" source="bp-provide-it-services" target="bp-control-overdue" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-register" source="bp-handle-appeal" target="bp-register-appeal" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-classify" source="bp-handle-appeal" target="bp-classify-appeal" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-confirm" source="bp-handle-appeal" target="bp-confirm-appeal" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-send" source="bp-handle-appeal" target="bp-send-to-tech" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-work" source="bp-handle-appeal" target="bp-complete-work" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-appeal-check" source="bp-handle-appeal" target="bp-user-check" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-register" source="bp-process-change" target="bp-change-register" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-review" source="bp-process-change" target="bp-change-review" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-approve" source="bp-process-change" target="bp-change-approve" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-analyze" source="bp-process-change" target="bp-change-analyze" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-plan" source="bp-process-change" target="bp-change-plan" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-implement" source="bp-process-change" target="bp-change-implement" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-test" source="bp-process-change" target="bp-change-test" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-change-close" source="bp-process-change" target="bp-change-close" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-sr-register" source="bp-process-service-request" target="bp-sr-register" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-sr-confirm" source="bp-process-service-request" target="bp-sr-confirm" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-sr-diagnose" source="bp-process-service-request" target="bp-sr-diagnose" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-sr-implement" source="bp-process-service-request" target="bp-sr-implement" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-sr-check" source="bp-process-service-request" target="bp-sr-check-close" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-inc-register" source="bp-process-incident" target="bp-incident-register" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-inc-diagnose" source="bp-process-incident" target="bp-incident-diagnose" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-inc-resolve" source="bp-process-incident" target="bp-incident-resolve" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-inc-problem" source="bp-process-incident" target="bp-problem-register" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-inc-close" source="bp-process-incident" target="bp-incident-close" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-new-service-passport" source="be-new-service" target="bp-create-service-passport" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-passport-sla" source="bp-create-service-passport" target="bp-create-sla" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sla-store" source="bp-create-sla" target="bp-store-sla-passport" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sla-overdue" source="be-sla-time-exceeded" target="bp-control-overdue" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-appeal-start" source="be-appeal-submitted" target="bp-register-appeal" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-register-classify" source="bp-register-appeal" target="bp-classify-appeal" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-classify-confirm" source="bp-classify-appeal" target="bp-confirm-appeal" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-confirm-send" source="bp-confirm-appeal" target="bp-send-to-tech" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-send-work" source="bp-send-to-tech" target="bp-complete-work" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-work-check" source="bp-complete-work" target="bp-user-check" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-start" source="be-change-classified" target="bp-process-change" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-start" source="be-sr-classified" target="bp-process-service-request" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-incident-start" source="be-incident-classified" target="bp-process-incident" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-monitor-incident" source="be-monitoring-detects-incident" target="bp-incident-register" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq1" source="bp-change-register" target="bp-change-review" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq2" source="bp-change-review" target="bp-change-approve" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq3" source="bp-change-approve" target="bp-change-analyze" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq4" source="bp-change-analyze" target="bp-change-plan" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq5" source="bp-change-plan" target="bp-change-implement" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq6" source="bp-change-implement" target="bp-change-test" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-seq7" source="bp-change-test" target="bp-change-close" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-no-reaction-close" source="be-no-user-reaction" target="bp-change-close" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-seq1" source="bp-sr-register" target="bp-sr-confirm" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-seq2" source="bp-sr-confirm" target="bp-sr-diagnose" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-seq3" source="bp-sr-diagnose" target="bp-sr-implement" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-seq4" source="bp-sr-implement" target="bp-sr-check-close" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-inc-seq1" source="bp-incident-register" target="bp-incident-diagnose" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-inc-seq2" source="bp-incident-diagnose" target="bp-incident-resolve" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-inc-seq3" source="bp-incident-resolve" target="bp-incident-close" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-inc-problem-change" source="bp-problem-register" target="bp-process-change" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-classify-to-change" source="bp-classify-appeal" target="be-change-classified" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-classify-to-sr" source="bp-classify-appeal" target="be-sr-classified" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-classify-to-inc" source="bp-classify-appeal" target="be-incident-classified" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-change-to-sr" source="bp-change-review" target="bp-process-service-request" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-change-to-inc" source="bp-change-review" target="bp-process-incident" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-sr-to-change" source="bp-sr-diagnose" target="bp-process-change" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-sr-to-inc" source="bp-sr-diagnose" target="bp-process-incident" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-inc-to-change" source="bp-incident-diagnose" target="bp-process-change" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-inc-to-sr" source="bp-incident-diagnose" target="bp-process-service-request" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-task-service" source="ac-bitrix24" target="as-task-management" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1c-ticket-service" source="ac-1c-it" target="as-ticket-management" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1c-kb-service" source="ac-1c-it" target="as-knowledge-base" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cdo-storage-service" source="ac-1c-do" target="as-doc-storage" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cdo-helper-service" source="ac-1c-do" target="as-access-helper" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-email-service" source="ac-email" target="as-email-notification" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-task-to-appeal" source="as-task-management" target="bp-register-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-ticket-to-appeal" source="as-ticket-management" target="bp-register-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-task-to-change" source="as-task-management" target="bp-process-change" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-task-to-sr" source="as-task-management" target="bp-process-service-request" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-ticket-to-sr" source="as-ticket-management" target="bp-process-service-request" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-task-to-inc" source="as-task-management" target="bp-process-incident" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-ticket-to-inc" source="as-ticket-management" target="bp-process-incident" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-storage-to-store" source="as-doc-storage" target="bp-store-sla-passport" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-helper-to-access" source="as-access-helper" target="bp-sr-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-email-to-notify" source="as-email-notification" target="bp-control-overdue" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-kb-to-incident" source="as-knowledge-base" target="bp-incident-resolve" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-monitor-to-register" source="ac-monitoring" target="bp-incident-register" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-passport-access" source="bp-create-service-passport" target="bo-passport" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-sla-access" source="bp-create-sla" target="bo-sla" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-store-passport" source="bp-store-sla-passport" target="bo-passport" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-store-sla" source="bp-store-sla-passport" target="bo-sla" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-register-appeal-object" source="bp-register-appeal" target="bo-appeal" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-classify-appeal-object" source="bp-classify-appeal" target="bo-appeal" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-confirm-comment" source="bp-confirm-appeal" target="bo-comment" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-change-object" source="bp-process-change" target="bo-change-request" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-sr-object" source="bp-process-service-request" target="bo-service-request" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-inc-object" source="bp-process-incident" target="bo-incident" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-problem-object" source="bp-problem-register" target="bo-problem" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-notification-access" source="bp-control-overdue" target="bo-notification" accessType="Write" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-kb-plan-access" source="bp-incident-resolve" target="bo-knowledge-plan" accessType="Read" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-access-request-access" source="bp-sr-register" target="bo-access-request" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-bitrix-data" source="as-task-management" target="do-bitrix-task" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-ticket-data" source="as-ticket-management" target="do-1c-it-ticket" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-doc-folder-data" source="as-doc-storage" target="do-1c-do-folder" accessType="ReadWrite" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-kb-data" source="as-knowledge-base" target="do-knowledge-record" accessType="Read" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-email-data" source="as-email-notification" target="do-email-message" accessType="ReadWrite" />
+    <element xsi:type="archimate:AssociationRelationship" id="rel-provide-deliverable" source="bp-provide-it-services" target="del-it-service" />
+    <element xsi:type="archimate:AssociationRelationship" id="rel-appeal-deliverable" source="bp-handle-appeal" target="del-completed-appeal" />
+    <element xsi:type="archimate:AssociationRelationship" id="rel-change-deliverable" source="bp-process-change" target="del-implemented-change" />
+    <element xsi:type="archimate:AssociationRelationship" id="rel-sr-deliverable" source="bp-process-service-request" target="del-completed-sr" />
+    <element xsi:type="archimate:AssociationRelationship" id="rel-inc-deliverable" source="bp-process-incident" target="del-restored-service" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-owner-passport" source="br-service-owner" target="bp-create-service-passport" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-director-passport" source="br-uct-director" target="bp-create-service-passport" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-owner-sla" source="br-service-owner" target="bp-create-sla" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-director-sla" source="br-uct-director" target="bp-create-sla" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-doc-custodian-store" source="br-document-custodian" target="bp-store-sla-passport" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-registrar-register-appeal" source="br-appeal-registrar" target="bp-register-appeal" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-send-to-tech" source="br-responsible" target="bp-send-to-tech" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-complete-work" source="br-tech-specialist" target="bp-complete-work" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-change-register" source="br-applicant" target="bp-change-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-tech-change-register" source="br-tech-specialist" target="bp-change-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-resp-change-analyze" source="br-responsible" target="bp-change-analyze" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-owner-change-analyze" source="br-service-owner" target="bp-change-analyze" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-registrar-sr-register" source="br-appeal-registrar" target="bp-sr-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-approver-sr-confirm" source="br-approver" target="bp-sr-confirm" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-registrar-incident-register" source="br-appeal-registrar" target="bp-incident-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-executor-incident-close" source="br-executor" target="bp-incident-close" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-applicant-sr-register" source="br-applicant" target="bp-sr-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-register-appeal" source="ac-bitrix24" target="bp-register-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-register-appeal" source="ac-1c-it" target="bp-register-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-classify-appeal" source="ac-bitrix24" target="bp-classify-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-classify-appeal" source="ac-1c-it" target="bp-classify-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-confirm-appeal" source="ac-bitrix24" target="bp-confirm-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-confirm-appeal" source="ac-1c-it" target="bp-confirm-appeal" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-send-to-tech" source="ac-bitrix24" target="bp-send-to-tech" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-send-to-tech" source="ac-1c-it" target="bp-send-to-tech" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-complete-work" source="ac-bitrix24" target="bp-complete-work" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-complete-work" source="ac-1c-it" target="bp-complete-work" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-appeal-bp-user-check" source="ac-bitrix24" target="bp-user-check" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-appeal-bp-user-check" source="ac-1c-it" target="bp-user-check" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-register" source="ac-bitrix24" target="bp-change-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-review" source="ac-bitrix24" target="bp-change-review" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-approve" source="ac-bitrix24" target="bp-change-approve" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-analyze" source="ac-bitrix24" target="bp-change-analyze" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-plan" source="ac-bitrix24" target="bp-change-plan" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-implement" source="ac-bitrix24" target="bp-change-implement" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-test" source="ac-bitrix24" target="bp-change-test" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-change-bp-change-close" source="ac-bitrix24" target="bp-change-close" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-sr-bp-sr-register" source="ac-bitrix24" target="bp-sr-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-sr-bp-sr-register" source="ac-1c-it" target="bp-sr-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-sr-bp-sr-confirm" source="ac-bitrix24" target="bp-sr-confirm" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-sr-bp-sr-confirm" source="ac-1c-it" target="bp-sr-confirm" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-sr-bp-sr-diagnose" source="ac-bitrix24" target="bp-sr-diagnose" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-sr-bp-sr-diagnose" source="ac-1c-it" target="bp-sr-diagnose" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-sr-bp-sr-implement" source="ac-bitrix24" target="bp-sr-implement" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-sr-bp-sr-implement" source="ac-1c-it" target="bp-sr-implement" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-sr-bp-sr-check-close" source="ac-bitrix24" target="bp-sr-check-close" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-sr-bp-sr-check-close" source="ac-1c-it" target="bp-sr-check-close" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cdo-sr-register-step" source="ac-1c-do" target="bp-sr-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-incident-bp-incident-register" source="ac-bitrix24" target="bp-incident-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-incident-bp-incident-register" source="ac-1c-it" target="bp-incident-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-incident-bp-incident-diagnose" source="ac-bitrix24" target="bp-incident-diagnose" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-incident-bp-incident-diagnose" source="ac-1c-it" target="bp-incident-diagnose" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-incident-bp-incident-resolve" source="ac-bitrix24" target="bp-incident-resolve" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-incident-bp-incident-resolve" source="ac-1c-it" target="bp-incident-resolve" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-incident-bp-problem-register" source="ac-bitrix24" target="bp-problem-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-incident-bp-problem-register" source="ac-1c-it" target="bp-problem-register" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-bitrix-incident-bp-incident-close" source="ac-bitrix24" target="bp-incident-close" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cit-incident-bp-incident-close" source="ac-1c-it" target="bp-incident-close" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-1cdo-store-step" source="ac-1c-do" target="bp-store-sla-passport" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-change-start-register" source="be-change-classified" target="bp-change-register" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-sr-start-register" source="be-sr-classified" target="bp-sr-register" />
+    <element xsi:type="archimate:TriggeringRelationship" id="rel-incident-start-register" source="be-incident-classified" target="bp-incident-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpm-c1" source="ba-uct" target="bp-provide-it-services" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpm-c2" source="ba-user-depts" target="bp-handle-appeal" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-vpm-c3" source="bp-handle-appeal" target="bp-process-change" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-vpm-c4" source="bp-handle-appeal" target="bp-process-service-request" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-vpm-c5" source="bp-handle-appeal" target="bp-process-incident" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vpm-c6" source="ac-bitrix24" target="bp-process-change" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vpm-c7" source="ac-1c-it" target="bp-process-service-request" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vpm-c8" source="ac-1c-it" target="bp-process-incident" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-va-c6" source="bp-classify-appeal" target="bp-process-change" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-va-c7" source="bp-classify-appeal" target="bp-process-service-request" />
+    <element xsi:type="archimate:FlowRelationship" id="rel-diagram-va-c8" source="bp-classify-appeal" target="bp-process-incident" />
+    <element xsi:type="archimate:CompositionRelationship" id="rel-diagram-vi-c6" source="bp-incident-resolve" target="bp-problem-register" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpart-c2" source="br-applicant" target="bp-handle-appeal" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpart-c5" source="br-responsible" target="bp-process-change" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpart-c6" source="br-tech-specialist" target="bp-process-service-request" />
+    <element xsi:type="archimate:AssignmentRelationship" id="rel-diagram-vpart-c7" source="br-executor" target="bp-process-incident" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-diagram-vsd-c1" source="ac-bitrix24" target="do-bitrix-task" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vsd-c5" source="ac-bitrix24" target="bp-process-change" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-diagram-vsd-c2" source="ac-1c-it" target="do-1c-it-ticket" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vsd-c6" source="ac-1c-it" target="bp-process-service-request" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vsd-c7" source="ac-1c-it" target="bp-process-incident" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-diagram-vsd-c3" source="ac-1c-do" target="do-1c-do-folder" />
+    <element xsi:type="archimate:ServingRelationship" id="rel-diagram-vsd-c8" source="ac-1c-do" target="bp-register-appeal" />
+    <element xsi:type="archimate:AccessRelationship" id="rel-diagram-vsd-c4" source="ac-email" target="do-email-message" />
+  </folder>
+  <folder name="Views" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-process-map" name="Общая карта процессов">
+      <child xsi:type="archimate:DiagramObject" id="vpm-uct" archimateElement="ba-uct">
+        <bounds x="40" y="40" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c1" source="vpm-uct" target="vpm-provide" archimateRelationship="rel-diagram-vpm-c1" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-users" archimateElement="ba-user-depts">
+        <bounds x="40" y="130" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c2" source="vpm-users" target="vpm-appeal" archimateRelationship="rel-diagram-vpm-c2" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-provide" archimateElement="bp-provide-it-services" targetConnections="vpm-c1">
+        <bounds x="280" y="40" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-appeal" archimateElement="bp-handle-appeal" targetConnections="vpm-c2">
+        <bounds x="280" y="130" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c3" source="vpm-appeal" target="vpm-change" archimateRelationship="rel-diagram-vpm-c3" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c4" source="vpm-appeal" target="vpm-sr" archimateRelationship="rel-diagram-vpm-c4" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c5" source="vpm-appeal" target="vpm-inc" archimateRelationship="rel-diagram-vpm-c5" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-change" archimateElement="bp-process-change" targetConnections="vpm-c3 vpm-c6">
+        <bounds x="560" y="40" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-sr" archimateElement="bp-process-service-request" targetConnections="vpm-c4 vpm-c7">
+        <bounds x="560" y="130" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-inc" archimateElement="bp-process-incident" targetConnections="vpm-c5 vpm-c8">
+        <bounds x="560" y="220" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-bitrix" archimateElement="ac-bitrix24">
+        <bounds x="830" y="70" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c6" source="vpm-bitrix" target="vpm-change" archimateRelationship="rel-diagram-vpm-c6" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-1cit" archimateElement="ac-1c-it">
+        <bounds x="830" y="150" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c7" source="vpm-1cit" target="vpm-sr" archimateRelationship="rel-diagram-vpm-c7" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpm-c8" source="vpm-1cit" target="vpm-inc" archimateRelationship="rel-diagram-vpm-c8" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpm-1cdo" archimateElement="ac-1c-do">
+        <bounds x="830" y="230" width="180" height="55" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-provide" name="Предоставление ИТ-сервисов">
+      <child xsi:type="archimate:DiagramObject" id="vp-e1" archimateElement="be-new-service">
+        <bounds x="40" y="90" width="160" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-c1" source="vp-e1" target="vp-p1" archimateRelationship="rel-new-service-passport" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-p1" archimateElement="bp-create-service-passport" targetConnections="vp-c1 vp-a-resp-passport vp-a-owner-passport vp-a-director-passport">
+        <bounds x="250" y="90" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-c2" source="vp-p1" target="vp-p2" archimateRelationship="rel-passport-sla" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-c4" source="vp-p1" target="vp-o1" archimateRelationship="rel-passport-access" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-p2" archimateElement="bp-create-sla" targetConnections="vp-c2 vp-a-resp-sla vp-a-owner-sla vp-a-director-sla">
+        <bounds x="510" y="90" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-c3" source="vp-p2" target="vp-p3" archimateRelationship="rel-sla-store" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-c5" source="vp-p2" target="vp-o2" archimateRelationship="rel-sla-access" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-p3" archimateElement="bp-store-sla-passport" targetConnections="vp-c3 vp-s-1cdo-store-step vp-a-doc-store">
+        <bounds x="770" y="90" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-o1" archimateElement="bo-passport" targetConnections="vp-c4">
+        <bounds x="250" y="190" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-o2" archimateElement="bo-sla" targetConnections="vp-c5">
+        <bounds x="510" y="190" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-s1" archimateElement="ac-1c-do">
+        <bounds x="770" y="190" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-s-1cdo-store-step" source="vp-s1" target="vp-p3" archimateRelationship="rel-1cdo-store-step" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-r-resp" archimateElement="br-responsible">
+        <bounds x="250" y="300" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-resp-passport" source="vp-r-resp" target="vp-p1" archimateRelationship="rel-resp-passport" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-resp-sla" source="vp-r-resp" target="vp-p2" archimateRelationship="rel-resp-sla" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-r-owner" archimateElement="br-service-owner">
+        <bounds x="470" y="300" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-owner-passport" source="vp-r-owner" target="vp-p1" archimateRelationship="rel-owner-passport" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-owner-sla" source="vp-r-owner" target="vp-p2" archimateRelationship="rel-owner-sla" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-r-director" archimateElement="br-uct-director">
+        <bounds x="690" y="300" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-director-passport" source="vp-r-director" target="vp-p1" archimateRelationship="rel-director-passport" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-director-sla" source="vp-r-director" target="vp-p2" archimateRelationship="rel-director-sla" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vp-r-doc" archimateElement="br-document-custodian">
+        <bounds x="910" y="300" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vp-a-doc-store" source="vp-r-doc" target="vp-p3" archimateRelationship="rel-doc-custodian-store" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-appeals" name="Работа с обращениями пользователей">
+      <child xsi:type="archimate:DiagramObject" id="va-e1" archimateElement="be-appeal-submitted">
+        <bounds x="40" y="90" width="160" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c1" source="va-e1" target="va-p1" archimateRelationship="rel-appeal-start" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p1" archimateElement="bp-register-appeal" targetConnections="va-c1 va-a-reg va-s-bitrix-va-p1 va-s-1cit-va-p1">
+        <bounds x="240" y="90" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c2" source="va-p1" target="va-p2" archimateRelationship="rel-register-classify" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p2" archimateElement="bp-classify-appeal" targetConnections="va-c2 va-a-class va-s-bitrix-va-p2 va-s-1cit-va-p2">
+        <bounds x="470" y="90" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c3" source="va-p2" target="va-p3" archimateRelationship="rel-classify-confirm" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c6" source="va-p2" target="va-cg" archimateRelationship="rel-diagram-va-c6" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c7" source="va-p2" target="va-sr" archimateRelationship="rel-diagram-va-c7" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c8" source="va-p2" target="va-inc" archimateRelationship="rel-diagram-va-c8" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p3" archimateElement="bp-confirm-appeal" targetConnections="va-c3 va-a-confirm va-s-bitrix-va-p3 va-s-1cit-va-p3">
+        <bounds x="700" y="90" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c4" source="va-p3" target="va-p4" archimateRelationship="rel-confirm-send" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p4" archimateElement="bp-send-to-tech" targetConnections="va-c4 va-a-send-resp va-a-send-tech va-s-bitrix-va-p4 va-s-1cit-va-p4">
+        <bounds x="930" y="90" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c5" source="va-p4" target="va-p6" archimateRelationship="rel-send-work" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p5" archimateElement="bp-user-check" targetConnections="va-a-check va-s-bitrix-va-p5 va-s-1cit-va-p5 va-c9">
+        <bounds x="1160" y="210" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-cg" archimateElement="bp-process-change" targetConnections="va-c6">
+        <bounds x="470" y="210" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-sr" archimateElement="bp-process-service-request" targetConnections="va-c7">
+        <bounds x="470" y="290" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-inc" archimateElement="bp-process-incident" targetConnections="va-c8">
+        <bounds x="470" y="370" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-r-reg" archimateElement="br-appeal-registrar">
+        <bounds x="240" y="500" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-reg" source="va-r-reg" target="va-p1" archimateRelationship="rel-registrar-register-appeal" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-r-resp" archimateElement="br-responsible">
+        <bounds x="470" y="500" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-class" source="va-r-resp" target="va-p2" archimateRelationship="rel-resp-classify" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-send-resp" source="va-r-resp" target="va-p4" archimateRelationship="rel-resp-send-to-tech" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-r-approver" archimateElement="br-approver">
+        <bounds x="700" y="500" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-confirm" source="va-r-approver" target="va-p3" archimateRelationship="rel-approver-confirm" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-r-tech" archimateElement="br-tech-specialist">
+        <bounds x="930" y="500" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-send-tech" source="va-r-tech" target="va-p4" archimateRelationship="rel-tech-handle" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-work" source="va-r-tech" target="va-p6" archimateRelationship="rel-tech-complete-work" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-r-applicant" archimateElement="br-applicant">
+        <bounds x="1160" y="500" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-a-check" source="va-r-applicant" target="va-p5" archimateRelationship="rel-applicant-check" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-s-bitrix" archimateElement="ac-bitrix24">
+        <bounds x="700" y="610" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p1" source="va-s-bitrix" target="va-p1" archimateRelationship="rel-bitrix-appeal-bp-register-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p2" source="va-s-bitrix" target="va-p2" archimateRelationship="rel-bitrix-appeal-bp-classify-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p3" source="va-s-bitrix" target="va-p3" archimateRelationship="rel-bitrix-appeal-bp-confirm-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p4" source="va-s-bitrix" target="va-p4" archimateRelationship="rel-bitrix-appeal-bp-send-to-tech" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p5" source="va-s-bitrix" target="va-p5" archimateRelationship="rel-bitrix-appeal-bp-user-check" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-bitrix-va-p6" source="va-s-bitrix" target="va-p6" archimateRelationship="rel-bitrix-appeal-bp-complete-work" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-s-1cit" archimateElement="ac-1c-it">
+        <bounds x="930" y="610" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p1" source="va-s-1cit" target="va-p1" archimateRelationship="rel-1cit-appeal-bp-register-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p2" source="va-s-1cit" target="va-p2" archimateRelationship="rel-1cit-appeal-bp-classify-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p3" source="va-s-1cit" target="va-p3" archimateRelationship="rel-1cit-appeal-bp-confirm-appeal" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p4" source="va-s-1cit" target="va-p4" archimateRelationship="rel-1cit-appeal-bp-send-to-tech" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p5" source="va-s-1cit" target="va-p5" archimateRelationship="rel-1cit-appeal-bp-user-check" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-s-1cit-va-p6" source="va-s-1cit" target="va-p6" archimateRelationship="rel-1cit-appeal-bp-complete-work" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="va-p6" archimateElement="bp-complete-work" targetConnections="va-c5 va-a-work va-s-bitrix-va-p6 va-s-1cit-va-p6">
+        <bounds x="930" y="210" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="va-c9" source="va-p6" target="va-p5" archimateRelationship="rel-work-check" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-change" name="Обработка запросов на изменение">
+      <child xsi:type="archimate:DiagramObject" id="vc-e1" archimateElement="be-change-classified">
+        <bounds x="40" y="90" width="170" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c0" source="vc-e1" target="vc-p1" archimateRelationship="rel-change-start-register" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p1" archimateElement="bp-change-register" targetConnections="vc-c0 vc-s-bitrix-vc-p1 vc-a-register-applicant vc-a-register-tech">
+        <bounds x="250" y="90" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c1" source="vc-p1" target="vc-p2" archimateRelationship="rel-change-seq1" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p2" archimateElement="bp-change-review" targetConnections="vc-c1 vc-s-bitrix-vc-p2 vc-a-review">
+        <bounds x="470" y="90" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c2" source="vc-p2" target="vc-p3" archimateRelationship="rel-change-seq2" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p3" archimateElement="bp-change-approve" targetConnections="vc-c2 vc-s-bitrix-vc-p3 vc-a-approve">
+        <bounds x="700" y="90" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c3" source="vc-p3" target="vc-p4" archimateRelationship="rel-change-seq3" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p4" archimateElement="bp-change-analyze" targetConnections="vc-c3 vc-s-bitrix-vc-p4 vc-a-analyze-owner vc-a-analyze-resp">
+        <bounds x="920" y="90" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c4" source="vc-p4" target="vc-p5" archimateRelationship="rel-change-seq4" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p5" archimateElement="bp-change-plan" targetConnections="vc-c4 vc-s-bitrix-vc-p5 vc-a-plan">
+        <bounds x="250" y="210" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c5" source="vc-p5" target="vc-p6" archimateRelationship="rel-change-seq5" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p6" archimateElement="bp-change-implement" targetConnections="vc-c5 vc-s-bitrix-vc-p6 vc-a-implement">
+        <bounds x="470" y="210" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c6" source="vc-p6" target="vc-p7" archimateRelationship="rel-change-seq6" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p7" archimateElement="bp-change-test" targetConnections="vc-c6 vc-s-bitrix-vc-p7 vc-a-test">
+        <bounds x="700" y="210" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-c7" source="vc-p7" target="vc-p8" archimateRelationship="rel-change-seq7" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-p8" archimateElement="bp-change-close" targetConnections="vc-c7 vc-s-bitrix-vc-p8 vc-a-close">
+        <bounds x="920" y="210" width="180" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-s1" archimateElement="ac-bitrix24">
+        <bounds x="470" y="330" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p1" source="vc-s1" target="vc-p1" archimateRelationship="rel-bitrix-change-bp-change-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p2" source="vc-s1" target="vc-p2" archimateRelationship="rel-bitrix-change-bp-change-review" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p3" source="vc-s1" target="vc-p3" archimateRelationship="rel-bitrix-change-bp-change-approve" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p4" source="vc-s1" target="vc-p4" archimateRelationship="rel-bitrix-change-bp-change-analyze" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p5" source="vc-s1" target="vc-p5" archimateRelationship="rel-bitrix-change-bp-change-plan" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p6" source="vc-s1" target="vc-p6" archimateRelationship="rel-bitrix-change-bp-change-implement" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p7" source="vc-s1" target="vc-p7" archimateRelationship="rel-bitrix-change-bp-change-test" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-s-bitrix-vc-p8" source="vc-s1" target="vc-p8" archimateRelationship="rel-bitrix-change-bp-change-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-applicant" archimateElement="br-applicant">
+        <bounds x="40" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-register-applicant" source="vc-r-applicant" target="vc-p1" archimateRelationship="rel-applicant-change-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-close" source="vc-r-applicant" target="vc-p8" archimateRelationship="rel-applicant-close-change" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-tech" archimateElement="br-tech-specialist">
+        <bounds x="250" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-register-tech" source="vc-r-tech" target="vc-p1" archimateRelationship="rel-tech-change-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-review" source="vc-r-tech" target="vc-p2" archimateRelationship="rel-tech-change-review" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-approver" archimateElement="br-approver">
+        <bounds x="470" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-approve" source="vc-r-approver" target="vc-p3" archimateRelationship="rel-approver-change" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-owner" archimateElement="br-service-owner">
+        <bounds x="690" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-analyze-owner" source="vc-r-owner" target="vc-p4" archimateRelationship="rel-owner-change-analyze" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-resp" archimateElement="br-responsible">
+        <bounds x="910" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-analyze-resp" source="vc-r-resp" target="vc-p4" archimateRelationship="rel-resp-change-analyze" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-plan" source="vc-r-resp" target="vc-p5" archimateRelationship="rel-resp-change-plan" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vc-r-executor" archimateElement="br-executor">
+        <bounds x="1130" y="450" width="200" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-implement" source="vc-r-executor" target="vc-p6" archimateRelationship="rel-executor-change" />
+        <sourceConnection xsi:type="archimate:Connection" id="vc-a-test" source="vc-r-executor" target="vc-p7" archimateRelationship="rel-executor-test" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-service-request" name="Обработка запросов на обслуживание">
+      <child xsi:type="archimate:DiagramObject" id="vs-e1" archimateElement="be-sr-classified">
+        <bounds x="40" y="100" width="170" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-c0" source="vs-e1" target="vs-p1" archimateRelationship="rel-sr-start-register" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-p1" archimateElement="bp-sr-register" targetConnections="vs-c0 vs-s-1cit-vs-p1 vs-s-bitrix-vs-p1 vs-s-1cdo-register vs-a-register-applicant vs-a-register">
+        <bounds x="250" y="100" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-c1" source="vs-p1" target="vs-p2" archimateRelationship="rel-sr-seq1" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-p2" archimateElement="bp-sr-confirm" targetConnections="vs-c1 vs-s-1cit-vs-p2 vs-s-bitrix-vs-p2 vs-a-confirm">
+        <bounds x="480" y="100" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-c2" source="vs-p2" target="vs-p3" archimateRelationship="rel-sr-seq2" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-p3" archimateElement="bp-sr-diagnose" targetConnections="vs-c2 vs-s-1cit-vs-p3 vs-s-bitrix-vs-p3 vs-a-diagnose">
+        <bounds x="730" y="100" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-c3" source="vs-p3" target="vs-p4" archimateRelationship="rel-sr-seq3" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-p4" archimateElement="bp-sr-implement" targetConnections="vs-c3 vs-s-1cit-vs-p4 vs-s-bitrix-vs-p4 vs-a-implement">
+        <bounds x="480" y="220" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-c4" source="vs-p4" target="vs-p5" archimateRelationship="rel-sr-seq4" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-p5" archimateElement="bp-sr-check-close" targetConnections="vs-c4 vs-s-1cit-vs-p5 vs-s-bitrix-vs-p5 vs-a-check">
+        <bounds x="730" y="220" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-s1" archimateElement="ac-1c-it">
+        <bounds x="250" y="330" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cit-vs-p1" source="vs-s1" target="vs-p1" archimateRelationship="rel-1cit-sr-bp-sr-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cit-vs-p2" source="vs-s1" target="vs-p2" archimateRelationship="rel-1cit-sr-bp-sr-confirm" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cit-vs-p3" source="vs-s1" target="vs-p3" archimateRelationship="rel-1cit-sr-bp-sr-diagnose" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cit-vs-p4" source="vs-s1" target="vs-p4" archimateRelationship="rel-1cit-sr-bp-sr-implement" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cit-vs-p5" source="vs-s1" target="vs-p5" archimateRelationship="rel-1cit-sr-bp-sr-check-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-s2" archimateElement="ac-bitrix24">
+        <bounds x="480" y="330" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-bitrix-vs-p1" source="vs-s2" target="vs-p1" archimateRelationship="rel-bitrix-sr-bp-sr-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-bitrix-vs-p2" source="vs-s2" target="vs-p2" archimateRelationship="rel-bitrix-sr-bp-sr-confirm" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-bitrix-vs-p3" source="vs-s2" target="vs-p3" archimateRelationship="rel-bitrix-sr-bp-sr-diagnose" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-bitrix-vs-p4" source="vs-s2" target="vs-p4" archimateRelationship="rel-bitrix-sr-bp-sr-implement" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-bitrix-vs-p5" source="vs-s2" target="vs-p5" archimateRelationship="rel-bitrix-sr-bp-sr-check-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-s3" archimateElement="ac-1c-do">
+        <bounds x="710" y="330" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-s-1cdo-register" source="vs-s3" target="vs-p1" archimateRelationship="rel-1cdo-sr-register-step" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-r-applicant" archimateElement="br-applicant">
+        <bounds x="40" y="460" width="205" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-register-applicant" source="vs-r-applicant" target="vs-p1" archimateRelationship="rel-applicant-sr-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-check" source="vs-r-applicant" target="vs-p5" archimateRelationship="rel-applicant-sr" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-r-reg" archimateElement="br-appeal-registrar">
+        <bounds x="250" y="460" width="205" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-register" source="vs-r-reg" target="vs-p1" archimateRelationship="rel-registrar-sr-register" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-r-approver" archimateElement="br-approver">
+        <bounds x="480" y="460" width="205" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-confirm" source="vs-r-approver" target="vs-p2" archimateRelationship="rel-approver-sr-confirm" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-r-tech" archimateElement="br-tech-specialist">
+        <bounds x="710" y="460" width="205" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-diagnose" source="vs-r-tech" target="vs-p3" archimateRelationship="rel-tech-sr" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vs-r-executor" archimateElement="br-executor">
+        <bounds x="940" y="460" width="205" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vs-a-implement" source="vs-r-executor" target="vs-p4" archimateRelationship="rel-executor-sr" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-incident" name="Обработка инцидентов">
+      <child xsi:type="archimate:DiagramObject" id="vi-e1" archimateElement="be-incident-classified">
+        <bounds x="40" y="80" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c1" source="vi-e1" target="vi-p1" archimateRelationship="rel-incident-start-register" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-e2" archimateElement="be-monitoring-detects-incident">
+        <bounds x="40" y="170" width="180" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c2" source="vi-e2" target="vi-p1" archimateRelationship="rel-monitor-incident" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-p1" archimateElement="bp-incident-register" targetConnections="vi-c1 vi-c2 vi-s-1cit-vi-p1 vi-s-bitrix-vi-p1 vi-a-register">
+        <bounds x="270" y="120" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c3" source="vi-p1" target="vi-p2" archimateRelationship="rel-inc-seq1" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-p2" archimateElement="bp-incident-diagnose" targetConnections="vi-c3 vi-s-1cit-vi-p2 vi-s-bitrix-vi-p2 vi-a-diagnose">
+        <bounds x="500" y="120" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c4" source="vi-p2" target="vi-p3" archimateRelationship="rel-inc-seq2" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-p3" archimateElement="bp-incident-resolve" targetConnections="vi-c4 vi-s-1cit-vi-p3 vi-s-bitrix-vi-p3 vi-a-resolve">
+        <bounds x="750" y="120" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c5" source="vi-p3" target="vi-p4" archimateRelationship="rel-inc-seq3" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-c6" source="vi-p3" target="vi-p5" archimateRelationship="rel-diagram-vi-c6" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-p4" archimateElement="bp-incident-close" targetConnections="vi-c5 vi-s-1cit-vi-p4 vi-s-bitrix-vi-p4 vi-a-close">
+        <bounds x="990" y="120" width="170" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-p5" archimateElement="bp-problem-register" targetConnections="vi-c6 vi-s-1cit-vi-p5 vi-s-bitrix-vi-p5 vi-a-problem">
+        <bounds x="750" y="240" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-s1" archimateElement="ac-1c-it">
+        <bounds x="500" y="330" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-1cit-vi-p1" source="vi-s1" target="vi-p1" archimateRelationship="rel-1cit-incident-bp-incident-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-1cit-vi-p2" source="vi-s1" target="vi-p2" archimateRelationship="rel-1cit-incident-bp-incident-diagnose" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-1cit-vi-p3" source="vi-s1" target="vi-p3" archimateRelationship="rel-1cit-incident-bp-incident-resolve" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-1cit-vi-p5" source="vi-s1" target="vi-p5" archimateRelationship="rel-1cit-incident-bp-problem-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-1cit-vi-p4" source="vi-s1" target="vi-p4" archimateRelationship="rel-1cit-incident-bp-incident-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-s2" archimateElement="ac-bitrix24">
+        <bounds x="750" y="330" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-bitrix-vi-p1" source="vi-s2" target="vi-p1" archimateRelationship="rel-bitrix-incident-bp-incident-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-bitrix-vi-p2" source="vi-s2" target="vi-p2" archimateRelationship="rel-bitrix-incident-bp-incident-diagnose" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-bitrix-vi-p3" source="vi-s2" target="vi-p3" archimateRelationship="rel-bitrix-incident-bp-incident-resolve" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-bitrix-vi-p5" source="vi-s2" target="vi-p5" archimateRelationship="rel-bitrix-incident-bp-problem-register" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-s-bitrix-vi-p4" source="vi-s2" target="vi-p4" archimateRelationship="rel-bitrix-incident-bp-incident-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-r-reg" archimateElement="br-appeal-registrar">
+        <bounds x="270" y="460" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-a-register" source="vi-r-reg" target="vi-p1" archimateRelationship="rel-registrar-incident-register" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-r-tech" archimateElement="br-tech-specialist">
+        <bounds x="500" y="460" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-a-diagnose" source="vi-r-tech" target="vi-p2" archimateRelationship="rel-tech-incident" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-r-executor" archimateElement="br-executor">
+        <bounds x="750" y="460" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-a-resolve" source="vi-r-executor" target="vi-p3" archimateRelationship="rel-executor-incident" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-a-close" source="vi-r-executor" target="vi-p4" archimateRelationship="rel-executor-incident-close" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vi-r-resp" archimateElement="br-responsible">
+        <bounds x="990" y="460" width="210" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vi-a-problem" source="vi-r-resp" target="vi-p5" archimateRelationship="rel-resp-problem" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-participants" name="Карта участников">
+      <child xsi:type="archimate:DiagramObject" id="vpart-a1" archimateElement="ba-company">
+        <bounds x="40" y="40" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c1" source="vpart-a1" target="vpart-a2" archimateRelationship="rel-company-uct" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-a2" archimateElement="ba-uct" targetConnections="vpart-c1">
+        <bounds x="300" y="40" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r1" archimateElement="br-applicant">
+        <bounds x="40" y="150" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c2" source="vpart-r1" target="vpart-p1" archimateRelationship="rel-diagram-vpart-c2" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r2" archimateElement="br-service-owner">
+        <bounds x="300" y="150" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c3" source="vpart-r2" target="vpart-p2" archimateRelationship="rel-owner-provide" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r3" archimateElement="br-uct-director">
+        <bounds x="560" y="150" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c4" source="vpart-r3" target="vpart-p2" archimateRelationship="rel-director-provide" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r4" archimateElement="br-responsible">
+        <bounds x="300" y="250" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c5" source="vpart-r4" target="vpart-p3" archimateRelationship="rel-diagram-vpart-c5" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r5" archimateElement="br-tech-specialist">
+        <bounds x="560" y="250" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c6" source="vpart-r5" target="vpart-p4" archimateRelationship="rel-diagram-vpart-c6" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-r6" archimateElement="br-executor">
+        <bounds x="820" y="250" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vpart-c7" source="vpart-r6" target="vpart-p5" archimateRelationship="rel-diagram-vpart-c7" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-p1" archimateElement="bp-handle-appeal" targetConnections="vpart-c2">
+        <bounds x="40" y="360" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-p2" archimateElement="bp-provide-it-services" targetConnections="vpart-c3 vpart-c4">
+        <bounds x="300" y="360" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-p3" archimateElement="bp-process-change" targetConnections="vpart-c5">
+        <bounds x="560" y="360" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-p4" archimateElement="bp-process-service-request" targetConnections="vpart-c6">
+        <bounds x="820" y="360" width="190" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vpart-p5" archimateElement="bp-process-incident" targetConnections="vpart-c7">
+        <bounds x="1080" y="360" width="190" height="55" />
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" id="view-systems-data" name="Карта систем и данных">
+      <child xsi:type="archimate:DiagramObject" id="vsd-s1" archimateElement="ac-bitrix24">
+        <bounds x="40" y="70" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c1" source="vsd-s1" target="vsd-d1" archimateRelationship="rel-diagram-vsd-c1" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c5" source="vsd-s1" target="vsd-p2" archimateRelationship="rel-diagram-vsd-c5" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-s2" archimateElement="ac-1c-it">
+        <bounds x="40" y="170" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c2" source="vsd-s2" target="vsd-d2" archimateRelationship="rel-diagram-vsd-c2" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c6" source="vsd-s2" target="vsd-p3" archimateRelationship="rel-diagram-vsd-c6" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c7" source="vsd-s2" target="vsd-p4" archimateRelationship="rel-diagram-vsd-c7" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-s3" archimateElement="ac-1c-do">
+        <bounds x="40" y="270" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c3" source="vsd-s3" target="vsd-d3" archimateRelationship="rel-diagram-vsd-c3" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c8" source="vsd-s3" target="vsd-p1" archimateRelationship="rel-diagram-vsd-c8" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-s4" archimateElement="ac-email">
+        <bounds x="40" y="370" width="190" height="55" />
+        <sourceConnection xsi:type="archimate:Connection" id="vsd-c4" source="vsd-s4" target="vsd-d4" archimateRelationship="rel-diagram-vsd-c4" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-d1" archimateElement="do-bitrix-task" targetConnections="vsd-c1">
+        <bounds x="310" y="70" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-d2" archimateElement="do-1c-it-ticket" targetConnections="vsd-c2">
+        <bounds x="310" y="170" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-d3" archimateElement="do-1c-do-folder" targetConnections="vsd-c3">
+        <bounds x="310" y="270" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-d4" archimateElement="do-email-message" targetConnections="vsd-c4">
+        <bounds x="310" y="370" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-p1" archimateElement="bp-register-appeal" targetConnections="vsd-c8">
+        <bounds x="600" y="70" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-p2" archimateElement="bp-process-change" targetConnections="vsd-c5">
+        <bounds x="600" y="170" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-p3" archimateElement="bp-process-service-request" targetConnections="vsd-c6">
+        <bounds x="600" y="270" width="210" height="55" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="vsd-p4" archimateElement="bp-process-incident" targetConnections="vsd-c7">
+        <bounds x="600" y="370" width="210" height="55" />
+      </child>
+    </element>
+  </folder>
+</archimate:model>

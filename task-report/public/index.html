@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Отчёт по трудозатратам на задачи</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Отчёт по трудозатратам на задачи</h1>
+        <p class="subtitle">
+          Данные: задачи Битрикс24 и таблица «Время работы над задачей»
+        </p>
+      </header>
+
+      <form id="filter-form" class="filters card">
+        <div class="date-range-row">
+          <div class="field">
+            <label for="dateFrom">Дата начала <span class="req">*</span></label>
+            <input type="date" id="dateFrom" name="dateFrom" required />
+          </div>
+          <div class="field">
+            <label for="dateTo">Дата конца <span class="req">*</span></label>
+            <input type="date" id="dateTo" name="dateTo" required />
+          </div>
+          <div class="field period-presets">
+            <label>Быстрый выбор</label>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-preset" data-period="this-week">Текущая неделя</button>
+              <button type="button" class="btn btn-preset" data-period="last-week">Прошлая неделя</button>
+              <button type="button" class="btn btn-preset" data-period="this-month">Текущий месяц</button>
+              <button type="button" class="btn btn-preset" data-period="last-month">Прошлый месяц</button>
+            </div>
+          </div>
+        </div>
+        <div class="field field-wide">
+          <label for="departmentId">Отдел</label>
+          <select id="departmentId" name="departmentId">
+            <option value="">Все отделы</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            Сформировать отчёт
+          </button>
+          <button type="button" class="btn btn-secondary" id="export-btn" disabled>
+            Экспорт CSV
+          </button>
+        </div>
+      </form>
+
+      <div id="status" class="status" hidden></div>
+
+      <section class="card table-wrap" id="summary-section" hidden>
+        <div class="table-meta">
+          <span>Сводка по исполнителям</span>
+        </div>
+        <div class="table-scroll">
+          <table id="summary-table">
+            <thead>
+              <tr>
+                <th>Исполнитель</th>
+                <th class="num">Факт за период, ч</th>
+                <th class="num">Факт всего, ч</th>
+                <th class="num">План, ч</th>
+              </tr>
+            </thead>
+            <tbody id="summary-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card table-wrap" id="results-section" hidden>
+        <div class="table-meta">
+          <span id="row-count"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="report-table">
+            <thead>
+              <tr>
+                <th>Название задачи</th>
+                <th>Проект</th>
+                <th>Стадия</th>
+                <th>Исполнитель</th>
+                <th class="num">Факт за период, ч</th>
+                <th class="num">Факт всего, ч</th>
+                <th class="num">План, ч</th>
+              </tr>
+            </thead>
+            <tbody id="report-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
